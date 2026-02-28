@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Notes Manager</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .student-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0.3rem 0;
+        }
+
+        .note-count {
+            margin-top: 1rem;
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Student Notes Manager</h1>
+
+    {% if students %}
+        <div class="grid">
+            {% for student in students %}
+                <div class="card">
+                    <div class="student-name">{{ student.name }}</div>
+                    <div class="student-meta">{{ student.email }}</div>
+                    <div class="student-meta">Course: {{ student.course }}</div>
+
+                    <div class="note-count">
+                        {{ student.note_set.count }} Notes
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            No students found. Add some from the admin panel.
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
